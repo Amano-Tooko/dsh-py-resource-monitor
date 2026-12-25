@@ -77,7 +77,7 @@
           React.createElement('div', { className: 'pym-task-head' },
             React.createElement('span', { className: 'pym-pid' }, `PID ${t.pid}`),
             React.createElement('span', { className: 'pym-name' }, t.name || t.exeName || 'python'),
-            React.createElement('span', { className: 'pym-cpu' }, `CPU ${t.cpu != null ? t.cpu : 0}%`)
+            React.createElement('span', { className: 'pym-cpu' }, `CPU ${t.cpu != null ? t.cpu + '%' : '—'}`)
           ),
           React.createElement('div', { className: 'pym-meta' },
             `显存 ${t.gpuMemMb != null ? `${t.gpuMemMb}MB${t.gpuMemPercent != null ? ` (${t.gpuMemPercent}%)` : ''}` : '—'} · ` +
@@ -176,7 +176,7 @@
         return React.createElement('div', { className: 'pym-root' },
           header,
           React.createElement('div', { className: 'pym-summary' },
-            React.createElement('span', null, `Python 进程: ${tasks.length}`),
+            React.createElement('span', null, `Python 进程: ${tasks.length || '未确认'}`),
             React.createElement('span', null, `CPU 合计: ${totalCpu != null ? `${totalCpu.toFixed(1)}%` : '—'}`),
             React.createElement('span', null, gpuText(gpu))
           ),

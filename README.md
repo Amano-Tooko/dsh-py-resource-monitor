@@ -19,10 +19,11 @@
 
 ## 安装
 
-### 从 GitHub / npm 安装（发布后）
+### 从 GitHub 下载后安装
 
 ```powershell
-dsh plugin --profile web add dsh-py-resource-monitor
+git clone --branch v0.2.1 https://github.com/Amano-Tooko/dsh-py-resource-monitor.git
+dsh plugin --profile web add link:./dsh-py-resource-monitor
 ```
 
 ### 本地开发安装
@@ -93,3 +94,9 @@ python-manager/
 ## License
 
 MIT
+
+### 0.2.1 · Windows 路径匹配 / Windows path matching
+
+Windows 下采集进程工作目录时，子进程显式输出 UTF-8。以标准化路径边界匹配工作区，无法确认归属时显示未知。更换插件前备份本地改动，按原宿主流程重新加载。仅本地副本经过验证。
+
+The Windows collector emits UTF-8 explicitly. Workspace matching respects directory boundaries. Unverified process membership is unknown. Preserve local changes before applying the patch and reload through the host. Only the isolated copy was tested.
